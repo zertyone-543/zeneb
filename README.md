@@ -1,80 +1,128 @@
-Discord Trader Bot
-Bot Discord pour automatiser la gestion des cohortes de traders.
+Bot Discord Trader Cohort
+📌 Description
+Bot Discord qui automatise la gestion des cohortes de traders. Gère les inscriptions, les promotions entre niveaux, et les communications.
 
-🚀 Fonctionnalités principales
-Gestion automatique des inscriptions via Google Sheets
-
-Système d'évaluation en 4 étapes (Assessment 1 → LC Trader)
-
-Envoi automatique des identifiants MT5/LCP par email
-
-Réponses intelligentes aux questions fréquentes
-
-Notifications internes pour l'équipe
-
-🛠️ Installation rapide
-Installer les dépendances :
-
-bash
-pip install discord.py google-auth
-Configurer le fichier .env :
+🚀 Installation Rapide
+1. Cloner le projet
+text
+git clone <votre-repo>
+cd bot_discord
+2. Installer les dépendances
+text
+pip install discord.py google-auth-oauthlib requests
+3. Configurer le token
+Créez un fichier .env :
 
 text
 DISCORD_TOKEN=votre_token_discord
-Configurer Discord :
+4. Configuration Discord
+Invitez le bot sur votre serveur
 
-Créer les rôles : "Trader assessment 1", "Trader assessment 2", "Trader assessment 3", "LC trader"
+Créez les rôles :
 
-Créer les salons : assessment-1, assessment-2, assessment-3, lc-traders, notifications
+Trader assessment 1
 
-S'assurer que le rôle du bot est au-dessus des autres rôles
+Trader assessment 2
 
-Configurer Google Sheets :
+Trader assessment 3
 
-Partager votre feuille avec le service account
+LC trader
 
-Format attendu : email, cohort_id, status, discord_id
+Créez les salons :
 
-Lancer le bot :
+assessment-1, assessment-2, assessment-3
 
-bash
+lc-traders
+
+notifications
+
+5. Lancer le bot
+text
 python main.py
-📋 Commandes principales
-/help - Afficher toutes les commandes
+📋 Fonctionnalités
+Gestion automatique
+Surveillance Google Sheets toutes les 5 min
 
-/faq - Lien vers le FAQ
+Attribution auto des cohortes
 
-/add_to_assessment1 - Ajouter un membre manuellement
+Envoi emails MT5/LCP
 
-/check_permissions - Vérifier les droits du bot
+Gestion des permissions Discord
 
-⚡ Fonctions pour l'équipe
+Système d'évaluation
+4 phases :
+
+Assessment 1 (MT5)
+
+Assessment 2 (LCP)
+
+Assessment 3 (Phase finale)
+
+LC Trader (Statut final)
+
+Commandes utiles
+text
+/help - Liste des commandes
+/faq - Accès au FAQ
+/add_to_assessment1 - Ajouter un membre
+/check_permissions - Vérifier droits
+⚡ Utilisation
+Pour l'équipe
+Utilisez ces fonctions dans votre code :
+
 python
-traiter_reussite_mt5("pseudo")    # MT5 réussi → Assessment 2
-traiter_echec_mt5("pseudo")       # Échec Assessment 1
-traiter_reussite_lcp("pseudo")    # LCP réussi → Assessment 3
-traiter_echec_lcp("pseudo")       # Échec Assessment 2
-📁 Structure
+# Promotion vers Assessment 2
+traiter_reussite_mt5("nom_utilisateur")
+
+# Échec Assessment 1
+traiter_echec_mt5("nom_utilisateur")
+
+# Promotion vers Assessment 3
+traiter_reussite_lcp("nom_utilisateur")
+⚠️ Configuration importante
+Permissions Discord
+Le bot doit avoir "Manage Roles"
+
+Le rôle du bot doit être AU-DESSUS des autres rôles
+
+Vérifiez avec /check_permissions
+
+Google Sheets
+Activez Google Sheets API
+
+Partagez votre feuille
+
+Structure attendue :
+
+Email
+
+Cohort ID
+
+Status
+
+Discord ID
+
+🔧 Structure des fichiers
 text
 bot_discord/
-├── main.py
-├── emailer/
-│   ├── email_sheet.py
-│   ├── mailer.py
-│   └── MT5_creds.py
-└── .env
-⚠️ Points importants
-Le bot doit avoir la permission "Manage Roles"
+├── main.py          # Code principal
+├── emailer/         # Gestion emails/sheets
+├── .env             # Configuration
+└── requirements.txt # Dépendances
+🛠️ Dépannage
+Problèmes fréquents
+"Permission denied"
+→ Vérifiez la hiérarchie des rôles
 
-Le rôle du bot doit être hiérarchiquement supérieur aux rôles d'évaluation
+Pas de détection Sheets
+→ Vérifiez le partage de la feuille
 
-Le salon "notifications" est utilisé pour les alertes de l'équipe
+Commandes non visibles
+→ Redémarrez le bot
 
-Vérifier régulièrement avec /check_permissions
+Erreurs d'email
+→ Vérifiez la configuration SMTP
 
-🔧 Dépannage
-Permissions manquantes : Vérifier la hiérarchie des rôles
-
-Pas d'emails envoyés : Vérifier la configuration SMTP
-
-Feuille non détectée : Vérifier le partage Google Sheets
+📞 Support
+Consultez les logs du bot pour les erreurs.
+Utilisez /check_permissions pour vérifier la configuration.
